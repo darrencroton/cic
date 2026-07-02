@@ -1,0 +1,37 @@
+2df		 	filename
+2df/			get-data-from
+2df2/			put-result-to
+0.5 101.6 24  		rmin-rmax-bins
+0.0 0.5 		volume/sphere-completeness-threshold
+25000000		number-of-random-spheres
+0			complete-mock?:0=no
+-6969			random-seed
+--------------------------------------------------------
+.170			extension
+-17.0 -18.0		VLC-mag-limits
+0			region-to-sample:0=BOTH,1=SGP,2=NGP
+1.0			dilution-factor
+0.0			mock-match-2df-d_mean
+0.0 0.0 		match-mag-range-within-VLC
+--------------------------------------------------------
+.180			extension
+-18.0 -19.0		VLC-mag-limits
+0			region-to-sample:0=BOTH,1=SGP,2=NGP
+1.0			dilution-factor
+0.0			mock-match-2df-d_mean
+0.0 0.0 		match-mag-range-within-VLC
+--------------------------------------------------------
+.190			extension
+-19.0 -20.0		VLC-mag-limits
+0			region-to-sample:0=BOTH,1=SGP,2=NGP
+1.0			dilution-factor
+0.0			mock-match-2df-d_mean
+0.0 0.0 		match-mag-range-within-VLC
+--------------------------------------------------------
+.200			extension
+-20.0 -21.0		VLC-mag-limits
+0			region-to-sample:0=BOTH,1=SGP,2=NGP
+1.0			dilution-factor
+0.0			mock-match-2df-d_mean
+0.0 0.0 		match-mag-range-within-VLC
+end

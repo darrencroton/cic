@@ -1,0 +1,261 @@
+
+*******************************************************************
+
+
+Counts in Cells - 4 VLCs total
+
+calculating hole and incompleteness percentage
+finding the 20 slice boundaries .. done
+
+-0.509705 -0.445465 -0.381271 -0.323875 -0.259621 -0.191406 -0.126770 -0.058693 0.013359 0.084030
+0.155365 0.234901 0.305679 0.377586 0.448982 0.524956 0.603561 0.688301 0.778023 0.975203
+
+marking holes and incomplete regions in the sgp ..... 895 used
+marking holes and incomplete regions in the ngp ..... 593 used
+
+
+*******************************************************************
+
+reading data points
+
+data file: 2df.all
+output file: 2dfnewmags2/2df.170
+
+H0, omega0, lambda0: 100.0  0.3  0.7
+random seed: -6969
+sphere completeness threshold: 0.50
+mask completeness threshold: 0.00
+
+maximum number of spheres: 25000000
+rmin, rmax, bins: 0.500000  101.599998  24
+2df VLC absolute magnititude limits :	-17.000000 -18.000000
+
+total volume with incompleteness:   738808.50
+average limiting apparent magnititude : 19.351280
+fraction of complete wedge used: 0.795780
+
+redshift limits: 0.009175 0.058056
+comoving limits: 24.779800 169.883987
+
+number of galaxies in VLC (sgp,ngp,tot):		4607		3431		8038
+complete number of galaxies in VLC (sgp,ngp,tot):	 5794.0		 4240.4		10034.5
+
+average density and mean galaxy seperation:		0.010880	4.512958
+complete average density and mean galaxy seperation:	0.013582	4.191271
+
+GALAXIES:
+slice	sgp	ngp
+0	186	238
+1	211	400
+2	267	287
+3	223	190
+4	159	288
+5	160	236
+6	256	269
+7	424	219
+8	467	117
+9	256	109
+10	186	97
+11	206	153
+12	163	106
+13	283	151
+14	128	102
+15	184	91
+16	174	196
+17	217	108
+18	199	74
+19	258	0
+
+
+*******************************************************************
+
+reading data points
+
+data file: 2df.all
+output file: 2dfnewmags2/2df.180
+
+H0, omega0, lambda0: 100.0  0.3  0.7
+random seed: -6969
+sphere completeness threshold: 0.50
+mask completeness threshold: 0.00
+
+maximum number of spheres: 25000000
+rmin, rmax, bins: 0.500000  101.599998  24
+2df VLC absolute magnititude limits :	-18.000000 -19.000000
+
+total volume with incompleteness:  2516389.25
+average limiting apparent magnititude : 19.351280
+fraction of complete wedge used: 0.795780
+
+redshift limits: 0.013843 0.087763
+comoving limits: 38.996948 255.642227
+
+number of galaxies in VLC (sgp,ngp,tot):		12833		10457		23290
+complete number of galaxies in VLC (sgp,ngp,tot):	16120.3		13263.4		29383.6
+
+average density and mean galaxy seperation:		0.009255	4.762878
+complete average density and mean galaxy seperation:	0.011677	4.407822
+
+GALAXIES:
+slice	sgp	ngp
+0	809	443
+1	808	790
+2	644	538
+3	590	477
+4	735	606
+5	669	818
+6	593	681
+7	662	565
+8	827	626
+9	516	489
+10	489	433
+11	507	728
+12	384	936
+13	574	546
+14	531	456
+15	458	369
+16	571	378
+17	794	395
+18	515	183
+19	1157	0
+
+
+*******************************************************************
+
+reading data points
+
+data file: 2df.all
+output file: 2dfnewmags2/2df.190
+
+H0, omega0, lambda0: 100.0  0.3  0.7
+random seed: -6969
+sphere completeness threshold: 0.50
+mask completeness threshold: 0.00
+
+maximum number of spheres: 25000000
+rmin, rmax, bins: 0.500000  101.599998  24
+2df VLC absolute magnititude limits :	-19.000000 -20.000000
+
+total volume with incompleteness:  7973956.00
+average limiting apparent magnititude : 19.351280
+fraction of complete wedge used: 0.795780
+
+redshift limits: 0.021078 0.130005
+comoving limits: 61.121357 375.585144
+
+number of galaxies in VLC (sgp,ngp,tot):		25861		19070		44931
+complete number of galaxies in VLC (sgp,ngp,tot):	32252.3		24484.9		56737.1
+
+average density and mean galaxy seperation:		0.005635	5.619650
+complete average density and mean galaxy seperation:	0.007115	5.199187
+
+GALAXIES:
+slice	sgp	ngp
+0	1377	896
+1	1347	1034
+2	903	950
+3	1029	1379
+4	1282	910
+5	1327	1522
+6	1018	1352
+7	1180	1176
+8	1413	914
+9	1507	1040
+10	1496	845
+11	1533	1292
+12	1176	1080
+13	1229	1247
+14	1147	990
+15	1128	594
+16	1487	710
+17	1149	754
+18	1185	385
+19	1948	0
+
+
+*******************************************************************
+
+reading data points
+
+data file: 2df.all
+output file: 2dfnewmags2/2df.200
+
+H0, omega0, lambda0: 100.0  0.3  0.7
+random seed: -6969
+sphere completeness threshold: 0.50
+mask completeness threshold: 0.00
+
+maximum number of spheres: 25000000
+rmin, rmax, bins: 0.500000  101.599998  24
+2df VLC absolute magnititude limits :	-20.000000 -21.000000
+
+total volume with incompleteness:  23301078.00
+average limiting apparent magnititude : 19.351280
+fraction of complete wedge used: 0.795780
+
+redshift limits: 0.032619 0.187933
+comoving limits: 95.118454 537.184082
+
+number of galaxies in VLC (sgp,ngp,tot):		20164		13833		33997
+complete number of galaxies in VLC (sgp,ngp,tot):	25911.2		17748.5		43659.7
+
+average density and mean galaxy seperation:		0.001459	8.816816
+complete average density and mean galaxy seperation:	0.001874	8.111447
+
+GALAXIES:
+slice	sgp	ngp
+0	1209	653
+1	1180	589
+2	820	747
+3	651	747
+4	856	690
+5	1052	882
+6	982	734
+7	849	798
+8	1058	925
+9	1093	753
+10	924	696
+11	976	1021
+12	928	835
+13	1087	793
+14	981	708
+15	1047	617
+16	1135	737
+17	789	609
+18	967	299
+19	1580	0
+
+
+*******************************************************************
+
+
+initilization took 5.02 minutes
+
+Determining counts
+
+bin 0: 25000000 spheres r =  0.500 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.869 .. time: 655.85 min
+bin 1: 25000000 spheres r =  0.630 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.868 .. time: 714.88 min
+bin 2: 25000000 spheres r =  0.794 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.866 .. time: 755.83 min
+bin 3: 25000000 spheres r =  1.000 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.864 .. time: 783.38 min
+bin 4: 25000000 spheres r =  1.260 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.861 .. time: 977.90 min
+bin 5: 13906239 spheres r =  1.587 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.857 .. time: 465.92 min
+bin 6: 6953065 spheres r =  2.000 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.853 .. time: 271.57 min
+bin 7: 3476504 spheres r =  2.520 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.847 .. time: 166.23 min
+bin 8: 1738237 spheres r =  3.175 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.841 .. time: 105.95 min
+bin 9: 869111 spheres r =  4.000 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.832 .. time:  72.12 min
+bin 10: 434552 spheres r =  5.040 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.821 .. time:  51.33 min
+bin 11: 217274 spheres r =  6.350 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.807 .. time:  38.43 min
+bin 12: 124995 spheres r =  8.000 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.790 .. time:  34.33 min
+bin 13: 99209 spheres r = 10.080 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.768 .. time:  44.63 min
+bin 14: 78742 spheres r = 12.700 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.741 .. time:  63.23 min
+bin 15: 62497 spheres r = 16.001 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.708 .. time: 100.33 min
+bin 16: 49604 spheres r = 20.160 .. 3S 2S 1S 0S 3N 2N 1N 0N .. 0 0 0 0 .. frac 0.667 .. time: 327.55 min
+bin 17: 39370 spheres r = 25.400 .. 3S 2S 1S 0S 3N 2N 1N 0N X .. 0 0 0 0 .. frac 0.643 .. time: 296.17 min
+bin 18: 31248 spheres r = 32.002 .. 3S 2S 1S 0S X 3N 2N 1N 0N X .. 0 0 0 0 .. frac 0.620 .. time: 485.27 min
+bin 19: 24801 spheres r = 40.320 .. 3S 2S 1S 0S X 3N 2N 1N X .. 0 0 0 1 .. frac 0.594 .. time: 353.17 min
+bin 20: 19685 spheres r = 50.800 .. 3S 2S 1S X 3N 2N X .. 0 0 1 1 .. frac 0.591 .. time: 134.50 min
+bin 21: 15624 spheres r = 64.004 .. 3S 2S 3N 2N X .. 0 0 1 1 .. frac 0.546 .. time: 1056.83 min
+bin 22: 12400 spheres r = 80.640 .. 3S 2S X 3N X .. 0 1 1 1 .. frac 0.535 .. time:  74.83 min
+bin 23: 9842 spheres r = 101.600 .. 3S X 3N X .. 1 1 1 1 .. frac 0.513 .. time:   3.73 min
+
+CiCs took 133.900 hours

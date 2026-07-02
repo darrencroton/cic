@@ -1,0 +1,4 @@
+./vlcdensity.190.005 -Wl,-T
+./vlcdensity.200.005 -Wl,-T
+./vlcdensity.190.003 -Wl,-T
+./vlcdensity.200.003 -Wl,-T

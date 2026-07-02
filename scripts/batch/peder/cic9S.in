@@ -1,0 +1,39 @@
+mock9_incomp		filename
+hubble/			get-data-from
+peder/			put-result-to
+0.5 101.6 24  		rmin-rmax-bins
+0.0 0.5 		volume/sphere-completeness-threshold
+10000000 		number-of-random-spheres
+0			complete-mock?:0=no
+0			remove-superclusters?:0=no
+0			z=0.15-max-redshift?
+10			num-of-strips-for-jackknife
+-6969			random-seed
+--------------------------------------------------------
+.180.sgp		extension
+-18.0 -19.0		VLC-mag-limits
+1			region-to-sample:0=BOTH,1=SGP,2=NGP
+0			spectral-type:0=ALL,1=ETA/EARLY,2=ETA/LATE,3=COL/EARLY,4=COL/LATE
+1.0			dilution-factor
+4.862764		mock-match-2df-d_mean
+0.0 0.0 		match-mag-range-within-VLC
+0			write-VLC-to-file?
+--------------------------------------------------------
+.190.sgp		extension
+-19.0 -20.0		VLC-mag-limits
+1			region-to-sample:0=BOTH,1=SGP,2=NGP
+0			spectral-type:0=ALL,1=ETA/EARLY,2=ETA/LATE,3=COL/EARLY,4=COL/LATE
+1.0			dilution-factor
+5.729998		mock-match-2df-d_mean
+0.0 0.0 		match-mag-range-within-VLC
+0			write-VLC-to-file?
+--------------------------------------------------------
+.200.sgp		extension
+-20.0 -21.0		VLC-mag-limits
+1			region-to-sample:0=BOTH,1=SGP,2=NGP
+0			spectral-type:0=ALL,1=ETA/EARLY,2=ETA/LATE,3=COL/EARLY,4=COL/LATE
+1.0			dilution-factor
+9.100888		mock-match-2df-d_mean
+0.0 0.0 		match-mag-range-within-VLC
+0			write-VLC-to-file?
+end

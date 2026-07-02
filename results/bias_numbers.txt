@@ -1,0 +1,42 @@
+
+IDL> figure5
+% LOADCT: Loading table Rainbow + white
+S3 fit:      2.52339    0.0569031    0.0724683  1.57665e-05
+S4 fit:      9.29713     0.763302    0.0817385  0.000367089
+S5 fit:      37.7861      6.86971    0.0885576  0.000494996
+S3 fit:      2.37763    0.0308969     0.194090   0.00203736
+S4 fit:      8.86707     0.342744     0.210129    0.0107212
+S5 fit:      41.1752      3.22129     0.154309   0.00371050
+S3 fit:      2.00636    0.0243858      2.52328     0.990346
+S4 fit:      6.04232     0.218213      1.59182     0.878685
+S5 fit:      22.4171      1.79528      1.84054     0.912951
+S3 fit:      1.98699    0.0244322     0.698482     0.258639
+S4 fit:      5.81305     0.222817     0.680559     0.256338
+S5 fit:      20.8571      1.93437     0.294563    0.0173251
+
+      2.52339      2.37763      2.00636      1.98699
+      9.29713      8.86707      6.04232      5.81305
+      37.7861      41.1752      22.4171      20.8571
+% Program caused arithmetic error: Floating illegal operand
+IDL> 
+
+
+IDL> figure7
+% LOADCT: Loading table Rainbow + white
+bias fit:     0.962242    0.0122220    0.0555470  3.94909e-06
+bias fit:     0.951285   0.00723708     0.230239   0.00442478
+bias fit:      1.13363   0.00512739      1.86107     0.960724
+bias fit:      1.00000   0.00559536      0.00000      0.00000
+% Program caused arithmetic error: Floating divide by 0
+% Program caused arithmetic error: Floating illegal operand
+IDL> 
+
+IDL> figure8
+% LOADCT: Loading table Rainbow + white
+bias fit:     0.116660    0.0277101     0.731069     0.277798
+bias fit:    0.0581595    0.0161455      1.95430     0.985352
+bias fit:      0.00000    0.0132122      0.00000      0.00000
+bias fit:    0.0168019    0.0156150      1.96923     0.977176
+% Program caused arithmetic error: Floating divide by 0
+% Program caused arithmetic error: Floating illegal operand
+IDL> 

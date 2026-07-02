@@ -1,0 +1,30 @@
+qsub -q lnx-1 batch0S
+qsub -q lnx-1 batch0N
+
+qsub -q lnx-1 batch1S
+qsub -q lnx-1 batch1N
+
+qsub -q lnx-1 batch2S
+qsub -q lnx-1 batch2N
+
+qsub -q lnx-1 batch3S
+qsub -q lnx-1 batch3N
+
+qsub -q lnx-1 batch4S
+qsub -q lnx-1 batch4N
+
+qsub -q lnx-2 batch5S
+qsub -q lnx-2 batch5N
+
+qsub -q lnx-2 batch6S
+qsub -q lnx-2 batch6N
+
+qsub -q lnx-2 batch7S
+qsub -q lnx-2 batch7N
+
+qsub -q lnx-2 batch8S
+qsub -q lnx-2 batch8N
+
+qsub -q lnx-2 batch9S
+qsub -q lnx-2 batch9N
+

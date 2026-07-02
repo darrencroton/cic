@@ -1,0 +1,18 @@
+2df	 		filename
+2df/newmags/		get-data-from
+hubble2/		put-result-to
+4.0 16.0 7  		rmin-rmax-bins
+0.0 0.5 		volume/sphere-completeness-threshold
+25000000 		number-of-random-spheres
+0			complete-mock?:0=no
+1			remove-superclusters?:0=no
+10			num-of-strips-for-jackknife
+-6969			random-seed
+--------------------------------------------------------
+.190.C 			extension
+-19.0 -20.0		VLC-mag-limits
+0			region-to-sample:0=BOTH,1=SGP,2=NGP
+1.0			dilution-factor
+0.0			mock-match-2df-d_mean
+0.0 0.0 		match-mag-range-within-VLC
+end

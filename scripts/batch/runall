@@ -1,0 +1,7 @@
+cd /afs/mpa/home/darren/workspace/cic/working/
+
+./cic -Wl,-T < ./runfiles/AA_mock_corr.in
+./cic2 -Wl,-T < ./runfiles/AA_mock_uncorr.in
+./cic -Wl,-T < ./runfiles/AA_mock_full.in
+./cicbox -Wl,-T < ./runfiles/BB_bensonGIF.in
+./cicbox -Wl,-T < ./runfiles/BB_benson512.in

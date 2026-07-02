@@ -1,0 +1,11 @@
+# Archived/legacy material — recoverable locally, not tracked in git
+archive/
+
+# Build artifacts
+*.o
+cic_sdss
+cicbox
+cictype
+
+# macOS
+.DS_Store

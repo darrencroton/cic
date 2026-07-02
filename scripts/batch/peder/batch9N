@@ -1,0 +1,4 @@
+#$ -e /afs/mpa/home/darren/workspace/cic/working/runfiles/out_err
+#$ -o /afs/mpa/home/darren/workspace/cic/working/runfiles/out
+cd /afs/mpa/home/darren/workspace/cic/working/runfiles/peder/
+./run9N

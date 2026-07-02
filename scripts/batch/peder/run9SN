@@ -1,0 +1,3 @@
+cd /afs/mpa/home/darren/workspace/cic/working/
+
+./cictype -Wl,-T < ./runfiles/peder/cic9SN.in

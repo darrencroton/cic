@@ -1,0 +1,39 @@
+bensonGIF		filename
+benson/			get-data-from
+2dfcounts/		put-result-to
+1.0 64.0 13  		rmin-rmax-bins
+141.3			box-size
+100000			number-of-random-spheres
+-6969			random-seed
+0.002678		underdensity-density-to-match
+--------------------------------------------------------
+.185			extension
+-18.5 -19.1		VLC-mag-limits
+1.0			dilution-factor
+0.0			mock-match-2df-d_mean
+--------------------------------------------------------
+.190			extension
+-19.0 -19.5		VLC-mag-limits
+1.0			dilution-factor
+6.184579		mock-match-2df-d_mean
+--------------------------------------------------------
+.195			extension
+-19.5 -20.0		VLC-mag-limits
+1.0			dilution-factor
+7.200824		mock-match-2df-d_mean
+--------------------------------------------------------
+.200			extension
+-20.0 -20.5		VLC-mag-limits
+1.0			dilution-factor
+9.087834		mock-match-2df-d_mean
+--------------------------------------------------------
+.205			extension
+-20.5 -21.0		VLC-mag-limits
+1.0			dilution-factor
+12.356078		mock-match-2df-d_mean
+--------------------------------------------------------
+.210			extension
+-21.0 -21.5		VLC-mag-limits
+1.0			dilution-factor
+20.270149		mock-match-2df-d_mean
+end 

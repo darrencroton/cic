@@ -1,0 +1,60 @@
+
+VLC density in the ra-z plane
+
+reading data points from 2df_sgp.all
+reading data points from 2df_ngp.all
+
+calculating mean density
+SGP: fraction:0.621  volume:0.00015854  mean density:157051950.400  number:24899
+NGP: fraction:0.653  volume:0.00011117  mean density:181860955.052  number:20217
+
+now calculating density map
+   for SGP ......
+   for NGP ......
+written to 2df.rho
+
+
+VLC density in the ra-z plane
+
+reading data points from 2df_sgp.all
+reading data points from 2df_ngp.all
+
+calculating mean density
+SGP: fraction:0.621  volume:0.00047576  mean density: 41020502.258  number:19516
+NGP: fraction:0.653  volume:0.00033360  mean density: 44981758.923  number:15006
+
+now calculating density map
+   for SGP ......
+   for NGP ......
+written to 2df.rho
+
+
+VLC density in the ra-z plane
+
+reading data points from 2df_sgp.all
+reading data points from 2df_ngp.all
+
+calculating mean density
+SGP: fraction:0.621  volume:0.00015854  mean density:157051950.400  number:24899
+NGP: fraction:0.653  volume:0.00011117  mean density:181860955.052  number:20217
+
+now calculating density map
+   for SGP ......
+   for NGP ......
+written to 2df.rho
+
+
+VLC density in the ra-z plane
+
+reading data points from 2df_sgp.all
+reading data points from 2df_ngp.all
+
+calculating mean density
+SGP: fraction:0.621  volume:0.00047576  mean density: 41020502.258  number:19516
+NGP: fraction:0.653  volume:0.00033360  mean density: 44981758.923  number:15006
+
+now calculating density map
+   for SGP ......
+   for NGP ......
+written to 2df.rho
+

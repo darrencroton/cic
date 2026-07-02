@@ -1,0 +1,10 @@
+sdss_gal.5.ngp		 	filename
+sdss/					get-data-from
+sdss/					put-result-to
+0.5 101.6 24  			rmin-rmax-bins
+0.8 0.8 0.1				volume/sphere-completeness/out-of-bounds-threshold
+10000000					number-of-random-spheres
+.19.94-20.94			extension
+-19.94 -20.94			VLC-mag-limits
+2						colour?-0=all/1=blue/2=red
+0						write-VLC-to-file?

@@ -1,0 +1,18 @@
+benson512		filename
+benson/			get-data-from
+benson2/		put-result-to
+0.5 101.6 24  		rmin-rmax-bins
+479.0			box-size
+1000000			number-of-random-spheres
+-6969			random-seed
+--------------------------------------------------------
+.200			extension
+-20.0 -21.0		VLC-mag-limits
+1.0			dilution-factor
+8.111447		mock-match-2df-d_mean
+--------------------------------------------------------
+.210			extension
+-21.0 -22.0		VLC-mag-limits
+1.0			dilution-factor
+19.218548		mock-match-2df-d_mean
+end

@@ -1,0 +1,23 @@
+galaxies	  filename
+MR/		  inDirectory
+MR/		  outDirectory
+1.0 25.4 15	  sphereRandBins
+62.5	 	  boxLength
+100000		  numSpheres
+-6969		  seed
+--------------------------------------------------
+.190.cor	  fileExtn
+-19.0 -25.0	  magRange
+0.8   		  diluteFactor
+0.0		  matchDensity
+--------------------------------------------------
+.200.cor	  fileExtn
+-20.0 -25.0	  magRange
+0.8   		  diluteFactor
+0.0		  matchDensity
+--------------------------------------------------
+.210.cor	  fileExtn
+-21.0 -25.0	  magRange
+0.8   		  diluteFactor
+0.0		  matchDensity
+end

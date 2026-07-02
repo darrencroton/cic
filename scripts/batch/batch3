@@ -1,0 +1,4 @@
+#$ -e /afs/mpa/home/darren/workspace/cic/working/runfiles/out3_err
+#$ -o /afs/mpa/home/darren/workspace/cic/working/runfiles/out3
+cd /afs/mpa/home/darren/workspace/cic/working/runfiles/
+./run3
