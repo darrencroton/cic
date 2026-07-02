@@ -10,25 +10,23 @@
 #include <stdlib.h>
 #include <assert.h>
 
-#define IM1 2147483563
-#define IM2 2147483399
-#define AM (1.0/IM1)
-#define IMM1 (IM1-1)
-#define IA1 40014
-#define IA2 40692
-#define IQ1 53668
-#define IQ2 52774
-#define IR1 12211
-#define IR2 3791
-#define NTAB 32
-#define NDIV (1+IMM1/NTAB)
-#define EPS 1.2e-7
-#define RNMX (1.0-EPS)
+#include "ran2.h"
+#include "spatial_grid.h"
 
-float ran2(long *idum);
+// KNOWN ISSUE, best-effort fix (unverified against a primary source): the
+// mu9 (9th cumulant) formula's last term, as originally written, was
+// "7560.0*m3*m3*m2*m2*m2" - moment-degree 12 (subscripts 3+3+2+2+2), which
+// is inconsistent with every other term in mu2..mu10 (every one of the
+// other ~40 terms has degree exactly matching its own cumulant order; mu9's
+// terms must all be degree 9). The degree-consistent correction below drops
+// one m3 factor ("m3*m2*m2*m2", degree 3+2+2+2=9), matching the analogous
+// position/pattern in the internally-consistent mu10 formula. This changes
+// Xi9/S9 output only. Set to 0 to reproduce the original (buggy) behavior
+// for comparison. See PLAN.md / CLAUDE.md for the full derivation.
+#define CIC_MU9_DEGREE_FIX 1
 
-const char ext_data[] = "/Users/darren/work/projects/cic/catalogues/";
-const char ext_result[] = "/Users/darren/work/projects/cic/results/";
+const char ext_data[] = "catalogues/";      // relative to repo root — run cicbox from there
+const char ext_result[] = "results/";       // relative to repo root — run cicbox from there
 const char ext_all[] = ".all";
 const char ext_xyz[] = ".xyz";
 const char ext_xiN[] = ".xiN";
@@ -37,64 +35,68 @@ const char ext_PN[] = ".PN";
 const char ext_vpf[] = ".vpf";
 const char ext_log[] = ".log";
 
-const int max = 1000;                                  // MAXIMUM PN
 const int num_spheres_min = 1000;                      // MINIMUM NUMBER OF SPHERES TO USE - typical 1000
 const double pi = 3.141592654;
 const double light = 299790.0;		                   // IN km/s
 
 
-main()
+int main(void)
 
 {
-	int Ndata, num[16], bins, i, j, k, a, b, c, ok, yep, seed, count[16][max];
+	int Ndata, num[16], bins, i, k, a, ok, seed;
+	int *count[16];                       // count[k] is malloc'd once max_bound is known (see below)
+	SpatialGrid grid[16];                 // rebuilt once per radius bin, per VLC (see below)
 	int sphere, done, flag, klf, around, outahere;
 
-	long num_spheres, num_spheres_max, rp, numgood, seed1, *seedp1;
+	long num_spheres, num_spheres_max, numgood, seed1, *seedp1;
+	long max_bound;                       // runtime bound on sphere occupancy — see comment where it's computed
 
-	float rmin, rmax, density, mean_sep, radius[100], bin, keep[16], step, M1, M2, boxsize, mean_sepc;
-	float radius_sq, dr_sq, volume, rsphere_volume, d, Mlim1[16], Mlim2[16], MM, pv, M1c, M2c;
+	float rmin, rmax, density, mean_sep, radius[100], keep[16], step, M1, M2, boxsize, mean_sepc;
+	float radius_sq, volume, Mlim1[16], Mlim2[16], MM, M1c, M2c;
+	float max_density, xtmp, ytmp, ztmp;
 	static float xr, yr, zr, match[16], col;
-	static float x[16][500000], y[16][500000], z[16][500000];
+	float *x[16], *y[16], *z[16];         // grown with realloc as each VLC's data file is read (see below)
+	long xyz_cap[16];                     // current allocated capacity per VLC
 
-	double PN[max], Pp, Nave, m2, m3, m4, m5, m6, m7, m8, m9, m10, chi, PG, Pratio;
-	double mu2, mu3, mu4, mu5, mu6, mu7, mu8, mu9, mu10, k2, k3, k4, k5, k6, k7, k8, k9, k10;
+	double *PN, Pp, Nave, m2, m3, m4, m5, m6, m7, m8, m9, m10, chi, PG, Pratio;
+	double mu2, mu3, mu4, mu5, mu6, mu7, mu8, mu9, mu10;
 	double Xi2, Xi3, Xi4, Xi5, Xi6, Xi7, Xi8, Xi9, Xi10, S3, S4, S5, S6, S7, S8, S9, S10;
-		
-	time_t t0, t1, t2, ta, tb;
-	
-	char outfile[16][50], DATA[50], dfile[100], directory[100], directory2[100], comment[500];
 
-	FILE *fp_log[16], *fp_xyz, *fp_data, *fp_xiN[16], *fp_SN[16], *fp_PN[16], *fp_vpf[16];
+	time_t t0, t1, t2, ta, tb;
+
+	char outfile[16][50], DATA[50], dfile[300], directory[100], directory2[100], comment[500];
+
+	FILE *fp_log[16], *fp_data, *fp_xiN[16], *fp_SN[16], *fp_PN[16], *fp_vpf[16];
 	
 
 	// READ INPUT PARAMETERS & DETERMINE VALUES
 
-	fscanf(stdin, "%s %s", &DATA, &comment);                      // DATAFILES
-	fscanf(stdin, "%s %s", &directory2, &comment);                // WHERE INPUT COMES FROM
-	fscanf(stdin, "%s %s", &directory, &comment);                 // WHERE OUTPUT WILL GO
-	fscanf(stdin, "%f %f %i %s", &rmin, &rmax, &bins, &comment);  // SMALLEST & LARGEST SPHERE RADII AND # OF BINS
-   fscanf(stdin, "%f %s", &boxsize, &comment);                                // SIDE LENGTH OF BOX
-	fscanf(stdin, "%i %s", &num_spheres_max, &comment);           // NUMBER OF RANDOM SPHERES
-	fscanf(stdin, "%i %s", &seed, &comment);                      // RANDOM SEED
+	fscanf(stdin, "%49s %499s", DATA, comment);                      // DATAFILES
+	fscanf(stdin, "%99s %499s", directory2, comment);                // WHERE INPUT COMES FROM
+	fscanf(stdin, "%99s %499s", directory, comment);                 // WHERE OUTPUT WILL GO
+	fscanf(stdin, "%f %f %i %499s", &rmin, &rmax, &bins, comment);   // SMALLEST & LARGEST SPHERE RADII AND # OF BINS
+   fscanf(stdin, "%f %499s", &boxsize, comment);                                // SIDE LENGTH OF BOX
+	fscanf(stdin, "%li %499s", &num_spheres_max, comment);           // NUMBER OF RANDOM SPHERES
+	fscanf(stdin, "%i %499s", &seed, comment);                      // RANDOM SEED
 	seed1=seed; seedp1=&seed1;
 
 	klf=0;
 	for(;;) {
 
-		fscanf(stdin, "%s", &comment);
+		fscanf(stdin, "%499s", comment);
 		if ((strcmp(comment,"end")==0) || (klf>=16)) break;
-			
-		fscanf(stdin, "%s %s", &outfile[klf], &comment);                   // VPF OUTPUT FILE EXTENSION
-		fscanf(stdin, "%f %f %s", &Mlim1[klf], &Mlim2[klf], &comment);     // ABS MAG LIMITS - FAINT/BRIGHT
-		fscanf(stdin, "%f %s", &keep[klf], &comment);                      // PERCENTAGE OF GALAXIES TO KEEP - FOR DILUTIONS
-		fscanf(stdin, "%f %s", &match[klf], &comment);                     // 2DF MEAN GALAXY SEPERATION TO MATCH, 0.0=NO MATCH
+
+		fscanf(stdin, "%49s %499s", outfile[klf], comment);                   // VPF OUTPUT FILE EXTENSION
+		fscanf(stdin, "%f %f %499s", &Mlim1[klf], &Mlim2[klf], comment);     // ABS MAG LIMITS - FAINT/BRIGHT
+		fscanf(stdin, "%f %499s", &keep[klf], comment);                      // PERCENTAGE OF GALAXIES TO KEEP - FOR DILUTIONS
+		fscanf(stdin, "%f %499s", &match[klf], comment);                     // 2DF MEAN GALAXY SEPERATION TO MATCH, 0.0=NO MATCH
 
 		klf++;
-		
+
 	}
 
 	for (i=0;i<klf;i++) {
-		strcpy(dfile,ext_result); strcat(dfile,directory); strcat(dfile,DATA); strcat(dfile,outfile[i]); strcat(dfile,ext_log);
+		snprintf(dfile, sizeof(dfile), "%s%s%s%s%s", ext_result, directory, DATA, outfile[i], ext_log);
 		if ((fp_log[i] = fopen(dfile, "w")) == NULL) {
 			fprintf(stderr, "Couldn't open log file %i \n", i);
 			return(1);
@@ -109,7 +111,8 @@ main()
 	
 
 	// LOOP OVER ALL RUNS AND INITILIZE VLC's
-	
+
+	max_density = 0.0;
 	printf("\n\n");
 	for (k=0;k<klf;k++) {
 	
@@ -131,21 +134,49 @@ main()
 				
 		around=0; outahere=0; mean_sepc=0.0; step=0.1; flag=0; M1=Mlim1[k]; M2=Mlim2[k];
 
+		// initial guess at capacity; grown with realloc below if the file has more
+		// qualifying rows than this - removes the old hard 500,000-galaxy ceiling
+		xyz_cap[k] = 65536;
+		x[k] = malloc(xyz_cap[k] * sizeof(float));
+		y[k] = malloc(xyz_cap[k] * sizeof(float));
+		z[k] = malloc(xyz_cap[k] * sizeof(float));
+		if (x[k] == NULL || y[k] == NULL || z[k] == NULL) {
+			fprintf(stderr, "Couldn't allocate initial x/y/z[%i] buffers\n", k);
+			return(1);
+		}
+
 		for (;;) {
 
-			strcpy(dfile,ext_data); strcat(dfile,directory2); strcat(dfile,DATA); strcat(dfile,ext_all);
+			snprintf(dfile, sizeof(dfile), "%s%s%s%s", ext_data, directory2, DATA, ext_all);
 			if ((fp_data = fopen(dfile, "r")) == NULL) {
 				fprintf(stderr, "Couldn't open data file 002\n\t%s\n", dfile);
 				return(1);			}
-		
-			i=0;  
+
+			i=0;
 			for (;;) {
-		
-				fscanf(fp_data, "%f %f %f %f %f", &x[k][i], &y[k][i], &z[k][i], &MM, &col);
-				if (feof(fp_data)) break;
-				
-				if ( (MM<M1) && (MM>M2) ) i++;
-				
+
+				int nread = fscanf(fp_data, "%f %f %f %f %f", &xtmp, &ytmp, &ztmp, &MM, &col);
+				if (nread == EOF) break;
+				if (nread != 5) {
+					fprintf(stderr, "WARNING: malformed row in %s (expected 5 fields, got %i) - stopping read early\n", dfile, nread);
+					break;
+				}
+
+				if ( (MM<M1) && (MM>M2) ) {
+					if (i >= xyz_cap[k]) {
+						xyz_cap[k] *= 2;
+						x[k] = realloc(x[k], xyz_cap[k] * sizeof(float));
+						y[k] = realloc(y[k], xyz_cap[k] * sizeof(float));
+						z[k] = realloc(z[k], xyz_cap[k] * sizeof(float));
+						if (x[k] == NULL || y[k] == NULL || z[k] == NULL) {
+							fprintf(stderr, "Couldn't grow x/y/z[%i] buffers to %li\n", k, xyz_cap[k]);
+							return(1);
+						}
+					}
+					x[k][i] = xtmp; y[k][i] = ytmp; z[k][i] = ztmp;
+					i++;
+				}
+
 			}
 
 			fclose(fp_data);
@@ -221,7 +252,8 @@ main()
 		volume = pow(boxsize,3.0);
 		density = 1.0*num[k]/volume;
 		mean_sep = pow(density,-1.0/3.0);
-			
+		if (density > max_density) max_density = density;
+
 
 		// COMFERM PARAMETERS
 
@@ -230,7 +262,7 @@ main()
 	
 		printf("\nrandom seed: %i\n", seed);
 	
-		printf("\nmaximum number of spheres: %i\n", num_spheres_max);
+		printf("\nmaximum number of spheres: %li\n", num_spheres_max);
 		printf("rmin, rmax, bins: %f  %f  %i\n", rmin, rmax, bins);
 		printf("VLC absolute magnititude limits :\t%f %f\n", Mlim1[k], Mlim2[k]);
 		if (match[k]>0.0)	printf("matched in magnitude range :\t\t%f %f\n", M1, M2);
@@ -246,7 +278,7 @@ main()
 	
 		fprintf(fp_log[k], "\nrandom seed: %i\n", seed);
 
-		fprintf(fp_log[k], "\nmaximum number of spheres: %i\n", num_spheres_max);
+		fprintf(fp_log[k], "\nmaximum number of spheres: %li\n", num_spheres_max);
 		fprintf(fp_log[k], "rmin, rmax, bins: %f  %f  %i\n", rmin, rmax, bins);
 		fprintf(fp_log[k], "VLC absolute magnititude limits :\t%f %f\n", Mlim1[k], Mlim2[k]);
 		if (match[k]>0.0)	fprintf(fp_log[k], "matched in magnitude range :\t\t%f %f\n", M1, M2);
@@ -261,10 +293,35 @@ main()
 		
 	}
 
+	// SIZE THE PER-SPHERE OCCUPANCY ARRAYS (count[k][], PN[]) FROM THE ACTUAL DATA
+	//
+	// BUG FIX (was: fixed "const int max = 1000"): a sphere whose galaxy count
+	// reached this bound was silently dropped from count[]/PN[] while still
+	// counting toward the numgood denominator, biasing every derived statistic
+	// low for any radius bin where the mean occupancy approached/exceeded 1000
+	// (confirmed to actually happen with real inputs — see PLAN.md). Size the
+	// bound instead from the densest VLC's expected peak occupancy at rmax,
+	// with a large safety margin, so overflow cannot occur for any physically
+	// reasonable input. A defensive check further down still guards against it.
+	max_bound = (long)(max_density * (4.0/3.0)*pi*pow(rmax,3.0) * 3.0) + 1000;
+	if (max_bound < 200) max_bound = 200;                 // .PN file always writes the first 200 entries
+	for (k=0;k<klf;k++) {
+		count[k] = malloc(max_bound * sizeof(int));
+		if (count[k] == NULL) {
+			fprintf(stderr, "Couldn't allocate count[%i] (max_bound=%li)\n", k, max_bound);
+			return(1);
+		}
+	}
+	PN = malloc(max_bound * sizeof(double));
+	if (PN == NULL) {
+		fprintf(stderr, "Couldn't allocate PN (max_bound=%li)\n", max_bound);
+		return(1);
+	}
+
 	printf("*******************************************************************\n\n");
 
-	
-	// START TIMER	
+
+	// START TIMER
 	
 	time(&t1); 
 	printf("\ninitilization took %4.2f minutes\n", (t1-t0)/60.0);
@@ -275,25 +332,25 @@ main()
 
 	for (i=0;i<klf;i++) {
 		
-		strcpy(dfile,ext_result); strcat(dfile,directory); strcat(dfile,DATA); strcat(dfile,outfile[i]); strcat(dfile,ext_xiN);
+		snprintf(dfile, sizeof(dfile), "%s%s%s%s%s", ext_result, directory, DATA, outfile[i], ext_xiN);
 		if ((fp_xiN[i] = fopen(dfile, "w")) == NULL) {
 			fprintf(stderr, "Couldn't open data file 005\n");
 			return(1);
 		}
 
-		strcpy(dfile,ext_result); strcat(dfile,directory); strcat(dfile,DATA); strcat(dfile,outfile[i]); strcat(dfile,ext_SN);
+		snprintf(dfile, sizeof(dfile), "%s%s%s%s%s", ext_result, directory, DATA, outfile[i], ext_SN);
 		if ((fp_SN[i] = fopen(dfile, "w")) == NULL) {
 			fprintf(stderr, "Couldn't open data file 005\n");
 			return(1);
 		}
 
-		strcpy(dfile,ext_result); strcat(dfile,directory); strcat(dfile,DATA); strcat(dfile,outfile[i]); strcat(dfile,ext_PN);
+		snprintf(dfile, sizeof(dfile), "%s%s%s%s%s", ext_result, directory, DATA, outfile[i], ext_PN);
 		if ((fp_PN[i] = fopen(dfile, "w")) == NULL) {
 			fprintf(stderr, "Couldn't open data file 006\n");
 			return(1);
 		}
 
-		strcpy(dfile,ext_result); strcat(dfile,directory); strcat(dfile,DATA); strcat(dfile,outfile[i]); strcat(dfile,ext_vpf);
+		snprintf(dfile, sizeof(dfile), "%s%s%s%s%s", ext_result, directory, DATA, outfile[i], ext_vpf);
 		if ((fp_vpf[i] = fopen(dfile, "w")) == NULL) {
 			fprintf(stderr, "Couldn't open data file 005\n");
 			return(1);
@@ -312,17 +369,21 @@ main()
   
 		time(&ta);
 		
-		for (k=0;k<klf;k++) for (i=0;i<max;i++) count[k][i]=0.0;
+		for (k=0;k<klf;k++) for (i=0;i<max_bound;i++) count[k][i]=0.0;
 		radius_sq = radius[a]*radius[a];
 /* 		radius_sq = radius[a]*radius[a]*pow(0.8,-2.0/3.0); */
-		num_spheres = floor(10.0*volume/rsphere_volume);
-		if (num_spheres < floor(1000000.0/radius[a])) num_spheres = floor(1000000.0/radius[a]);
-		if (num_spheres > num_spheres_max) num_spheres = num_spheres_max; 
+		num_spheres = floor(1000000.0/radius[a]);
+		if (num_spheres > num_spheres_max) num_spheres = num_spheres_max;
 		if (num_spheres < num_spheres_min) num_spheres = num_spheres_min;
 		if (radius[a]>boxsize/2.0) done=1;
 		
-		printf("bin %i: %i spheres r = %6.3f .. ", a, num_spheres, radius[a]); fflush(stdout);
-		for (i=0;i<klf;i++) { fprintf(fp_log[i], "bin %i: %i spheres r=%f .. ", a, num_spheres, radius[a]); fflush(fp_log[i]); }
+		printf("bin %i: %li spheres r = %6.3f .. ", a, num_spheres, radius[a]); fflush(stdout);
+		for (i=0;i<klf;i++) { fprintf(fp_log[i], "bin %i: %li spheres r=%f .. ", a, num_spheres, radius[a]); fflush(fp_log[i]); }
+
+		// build one spatial grid per VLC for this radius bin (cell size ~ radius[a]) so the
+		// per-sphere galaxy count below doesn't have to brute-force scan every galaxy -
+		// see src/spatial_grid.h for why this is exact, not approximate
+		for (k=0;k<klf;k++) grid_build(&grid[k], x[k], y[k], z[k], num[k], boxsize, radius[a]);
 
 		for (numgood=0;numgood<num_spheres;numgood++) {                     // LOOP OVER ALL SPHERES
 			
@@ -348,16 +409,15 @@ main()
 			
 			for (k=0;k<klf;k++) {                              // LOOP OVER ALL VLC'S
 
-				sphere=0;
-				for (i=0;i<num[k];i++) {                        // LOOP OVER ALL GALAXIES
-					dr_sq = (x[k][i]-xr)*(x[k][i]-xr) + (y[k][i]-yr)*(y[k][i]-yr) + (z[k][i]-zr)*(z[k][i]-zr);
-					if (dr_sq < radius_sq) sphere++;             // LOOKING FOR GALAXIES INSIDE
-				}
-				
-				if (sphere<max) count[k][sphere]++;
+				sphere = grid_count_within(&grid[k], x[k], y[k], z[k], xr, yr, zr, radius[a], radius_sq);
+
+				if (sphere<max_bound) count[k][sphere]++;
+				else fprintf(stderr, "WARNING: sphere occupancy %i exceeded safety bound %li (bin %i, VLC %i) - sample dropped, statistics for this bin are biased. Increase the safety margin in max_bound's computation.\n", sphere, max_bound, a, k);
 			}
-			
+
 		}  // NEXT SPHERE
+
+		for (k=0;k<klf;k++) grid_free(&grid[k]);
 
 			
 		// CALCULATE CIC STATISTIC
@@ -367,18 +427,18 @@ main()
 			if (numgood>0) {
 			
 				// CALCULATE PN
-				for (i=0;i<max;i++) PN[i]=(1.0*count[k][i])/(1.0*numgood);
+				for (i=0;i<max_bound;i++) PN[i]=(1.0*count[k][i])/(1.0*numgood);
 
 				// CALCULATE Pp AND Nave
 				Nave=0.0;
-				for (i=0;i<max;i++) Nave = Nave + i*PN[i];
+				for (i=0;i<max_bound;i++) Nave = Nave + i*PN[i];
 				Pp = exp(-Nave);
 
 				// CALCULATE XiJ  (J=2-10)
 				if (Nave>0.0) {
 				
 					m2=m3=m4=m5=m6=m7=m8=m9=m10=0.0;
-					for (i=0;i<max;i++) {
+					for (i=0;i<max_bound;i++) {
 						m2 = m2 + PN[i]*pow(i/Nave-1.0,2.0);
 						m3 = m3 + PN[i]*pow(i/Nave-1.0,3.0);
 						m4 = m4 + PN[i]*pow(i/Nave-1.0,4.0);
@@ -397,7 +457,11 @@ main()
 					mu6 = m6 - 15.0*m4*m2 - 10.0*m3*m3 + 30.0*m2*m2*m2;
 					mu7 = m7 - 21.0*m5*m2 - 35.0*m4*m3 + 210.0*m3*m2*m2;
 					mu8 = m8 - 28.0*m6*m2 - 56.0*m5*m3 - 35.0*m4*m4 + 420.0*m4*m2*m2 + 560.0*m3*m3*m2 - 630.0*m2*m2*m2*m2;
+#if CIC_MU9_DEGREE_FIX
+					mu9 = m9 - 36.0*m7*m2 - 84.0*m6*m3 - 126.0*m5*m4 + 756.0*m5*m2*m2 + 2520.0*m4*m3*m2 + 560.0*m3*m3*m3 - 7560.0*m3*m2*m2*m2;
+#else
 					mu9 = m9 - 36.0*m7*m2 - 84.0*m6*m3 - 126.0*m5*m4 + 756.0*m5*m2*m2 + 2520.0*m4*m3*m2 + 560.0*m3*m3*m3 - 7560.0*m3*m3*m2*m2*m2;
+#endif
 					mu10 = m10 - 45.0*m8*m2 - 120.0*m7*m3 - 210.0*m6*m4 + 1260.0*m6*m2*m2 - 126.0*m5*m5 + 5040.0*m5*m3*m2 + 3150.0*m4*m4*m2 + 4200.0*m4*m3*m3 - 18900.0*m4*m2*m2*m2 - 37800.0*m3*m3*m2*m2 + 22680.0*m2*m2*m2*m2*m2;
 					
 					Xi2 = mu2 - pow(Nave,-1.0);
@@ -431,7 +495,7 @@ main()
 			}
 
 			else {
-				for (i=0;i<max;i++) PN[i]=0.0;
+				for (i=0;i<max_bound;i++) PN[i]=0.0;
 				Pp=PG=Pratio=chi=Nave=0.0;
 				Xi2=Xi3=Xi4=Xi5=Xi6=Xi7=Xi8=Xi9=Xi10=S3=S4=S5=S6=S7=S8=S9=S10=0.0;
 			}
@@ -477,67 +541,15 @@ main()
 		fprintf(fp_log[k], "\nOutput to file .... %s%s%s\n\n", directory, DATA, outfile[k]); fflush(fp_log[k]);
 
 		fclose(fp_log[k]); fclose(fp_xiN[k]); fclose(fp_SN[k]); fclose(fp_PN[k]); fclose(fp_vpf[k]);
-		
+		free(count[k]);
+		free(x[k]); free(y[k]); free(z[k]);
+
 	}
-	
+	free(PN);
+
 	exit(0);
 	
 }
-
-
-
-
-float ran2(long *idum)
-{
-	
-	int j;
-	long k;
-	static long idum2=123456789;
-	static long iy=0;
-	static long iv[NTAB];
-	float temp;
-
-	if (*idum <= 0) {
-		if (-(*idum) < 1) *idum=1;
-		else *idum = -(*idum);
-		idum2=(*idum);
-		for (j=NTAB+7;j>=0;j--) {
-			k=(*idum)/IQ1;
-			*idum=IA1*(*idum-k*IQ1)-k*IR1;
-			if (*idum < 0) *idum += IM1;
-			if (j < NTAB) iv[j] = *idum;
-		}
-		iy=iv[0];
-	}
-	k=(*idum)/IQ1;
-	*idum=IA1*(*idum-k*IQ1)-k*IR1;
-	if (*idum < 0) *idum += IM1;
-	k=idum2/IQ2;
-	idum2=IA2*(idum2-k*IQ2)-k*IR2;
-	if (idum2 < 0) idum2 += IM2;
-	j=iy/NDIV;
-	iy=iv[j]-idum2;
-	iv[j] = *idum;
-	if (iy < 1) iy += IMM1;
-	if ((temp=AM*iy) > RNMX) return RNMX;
-	else return temp;
-	
-}
-
-#undef IM1
-#undef IM2
-#undef AM
-#undef IMM1
-#undef IA1
-#undef IA2
-#undef IQ1
-#undef IQ2
-#undef IR1
-#undef IR2
-#undef NTAB
-#undef NDIV
-#undef EPS
-#undef RNMX
 
 
 

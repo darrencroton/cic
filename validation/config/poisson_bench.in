@@ -1,0 +1,13 @@
+poisson_bench	  filename
+validation/		  inDirectory
+validation/		  outDirectory
+1.0 5.0 6	  sphereRandBins
+100.0	 	  boxLength
+50000		  numSpheres
+99		  seed
+--------------------------------------------------
+.test	  fileExtn
+-15.0 -25.0	  magRange
+1.0   		  diluteFactor
+0.0		  matchDensity
+end

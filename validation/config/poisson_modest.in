@@ -1,0 +1,13 @@
+poisson_modest	  filename
+validation/		  inDirectory
+validation/		  outDirectory
+1.0 6.0 8	  sphereRandBins
+50.0	 	  boxLength
+100000		  numSpheres
+12345		  seed
+--------------------------------------------------
+.test	  fileExtn
+-15.0 -25.0	  magRange
+1.0   		  diluteFactor
+0.0		  matchDensity
+end

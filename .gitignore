@@ -1,6 +1,13 @@
 # Archived/legacy material — recoverable locally, not tracked in git
 archive/
 
+# Program output — large, regenerable by re-running the programs (see
+# validation/reference/ for the small checked-in snapshots the regression
+# harness actually compares against). Source material that used to live
+# alongside output data in this directory (IDL analysis scripts, the LaTeX
+# paper fragment) was moved to scripts/analysis/ and docs/paper/ first.
+results/
+
 # Build artifacts
 *.o
 cic_sdss
@@ -9,3 +16,6 @@ cictype
 
 # macOS
 .DS_Store
+
+# Claude Code local state
+.claude/
